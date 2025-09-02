@@ -1,0 +1,720 @@
+amir, [9/2/2025 4:36 AM]
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پخش لوله و اتصالات دین یار</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+        * {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-lg border-b-4 border-blue-600">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <div class="bg-blue-600 text-white p-3 rounded-lg">
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12 2L2 7v10c0 5.55 3.84 9.74 9 11 5.16-1.26 9-5.45 9-11V7l-10-5z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-800">پخش لوله و اتصالات دین یار</h1>
+                        <p class="text-gray-600">تامین کننده تخصصی لوله و اتصالات</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <div id="userInfo" class="hidden">
+                        <span id="welcomeText" class="text-gray-700 ml-4"></span>
+                        <button onclick="logout()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg transition-colors">
+                            خروج
+                        </button>
+                    </div>
+                    <div id="headerButtons" class="flex space-x-2 space-x-reverse">
+                        <button onclick="showLogin()" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition-colors">
+                            ورود
+                        </button>
+                        <button onclick="showRegister()" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors">
+                            ثبت نام
+                        </button>
+                        <button onclick="showSellerLogin()" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg transition-colors">
+                            ورود فروشنده
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Main Shop (Default View) -->
+        <div id="mainShop" class="fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Products List -->
+                <div class="lg:col-span-2 bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">محصولات موجود</h3>
+                    <div id="mainProductsList" class="space-y-4">
+                        <!-- Products will be loaded here -->
+                    </div>
+                </div>
+                
+                <!-- Shopping Cart -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+
+amir, [9/2/2025 4:36 AM]
+<h3 class="text-xl font-bold text-gray-800 mb-4">سبد خرید</h3>
+                    <div id="mainCartItems" class="space-y-3">
+                        <p class="text-gray-500 text-center py-8">سبد خرید خالی است</p>
+                    </div>
+                    <div id="mainCartTotal" class="hidden border-t pt-4 mt-4">
+                        <div class="flex justify-between items-center font-bold text-lg">
+                            <span>مجموع:</span>
+                            <span id="mainTotalAmount">0 تومان</span>
+                        </div>
+                        <button onclick="proceedToCheckout()" class="w-full bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg mt-4 transition-colors">
+                            ادامه خرید (ورود به حساب)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Section -->
+        <div id="loginSection" class="hidden max-w-md mx-auto bg-white rounded-xl shadow-xl p-8 fade-in">
+            <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">ورود به حساب کاربری</h2>
+            
+            <!-- Login Form -->
+            <form onsubmit="handleCustomerLogin(event)">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">نام کاربری</label>
+                    <input type="text" id="customerUsername" required 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">رمز عبور</label>
+                    <input type="password" id="customerPassword" required 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                </div>
+                <button type="submit" 
+                        class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-4 rounded-lg transition-colors">
+                    ورود و تکمیل خرید
+                </button>
+            </form>
+            <div class="text-center mt-4">
+                <button onclick="showRegister()" class="text-blue-600 hover:text-blue-800 text-sm">
+                    حساب کاربری ندارید؟ ثبت نام کنید
+                </button>
+            </div>
+            <div class="text-center mt-2">
+                <button onclick="backToShop()" class="text-gray-600 hover:text-gray-800 text-sm">
+                    بازگشت به فروشگاه
+                </button>
+            </div>
+        </div>
+
+        <!-- Register Section -->
+        <div id="registerSection" class="hidden max-w-md mx-auto bg-white rounded-xl shadow-xl p-8 fade-in">
+            <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">ثبت نام مشتری جدید</h2>
+            
+            <!-- Register Form -->
+            <form onsubmit="handleRegister(event)">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">نام و نام خانوادگی</label>
+                    <input type="text" id="registerFullName" required 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">شماره تلفن</label>
+                    <input type="tel" id="registerPhone" required 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+
+amir, [9/2/2025 4:36 AM]
+</div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">نام کاربری</label>
+                    <input type="text" id="registerUsername" required 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                </div>
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">رمز عبور</label>
+                    <input type="password" id="registerPassword" required 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">آدرس</label>
+                    <textarea id="registerAddress" rows="3" required
+                              class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent"></textarea>
+                </div>
+                <button type="submit" 
+                        class="w-full bg-green-600 hover:bg-green-700 text-white font-medium py-3 px-4 rounded-lg transition-colors">
+                    ثبت نام و تکمیل خرید
+                </button>
+            </form>
+            <div class="text-center mt-4">
+                <button onclick="showLogin()" class="text-green-600 hover:text-green-800 text-sm">
+                    قبلاً ثبت نام کرده‌اید؟ وارد شوید
+                </button>
+            </div>
+            <div class="text-center mt-2">
+                <button onclick="backToShop()" class="text-gray-600 hover:text-gray-800 text-sm">
+                    بازگشت به فروشگاه
+                </button>
+            </div>
+        </div>
+
+        <!-- Seller Login Section -->
+        <div id="sellerLoginSection" class="hidden max-w-md mx-auto bg-white rounded-xl shadow-xl p-8 fade-in">
+            <h2 class="text-2xl font-bold text-center text-gray-800 mb-6">ورود فروشنده</h2>
+            
+            <!-- Seller Login Form -->
+            <form onsubmit="handleSellerLogin(event)">
+                <div class="mb-4">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">نام کاربری</label>
+                    <input type="text" id="sellerUsername" required 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                </div>
+                <div class="mb-6">
+                    <label class="block text-gray-700 text-sm font-medium mb-2">رمز عبور</label>
+                    <input type="password" id="sellerPassword" required 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent">
+                </div>
+                <button type="submit" 
+                        class="w-full bg-purple-600 hover:bg-purple-700 text-white font-medium py-3 px-4 rounded-lg transition-colors">
+                    ورود به پنل فروشنده
+                </button>
+            </form>
+            <div class="text-center mt-4">
+                <button onclick="backToShop()" class="text-gray-600 hover:text-gray-800 text-sm">
+                    بازگشت به فروشگاه
+                </button>
+            </div>
+        </div>
+
+        <!-- Customer Dashboard -->
+        <div id="customerDashboard" class="hidden fade-in">
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">تکمیل سفارش</h3>
+                <div id="checkoutItems" class="space-y-3 mb-6">
+                    <!-- Checkout items will be loaded here -->
+
+amir, [9/2/2025 4:36 AM]
+</div>
+                <div class="border-t pt-4">
+                    <div class="flex justify-between items-center font-bold text-xl mb-4">
+                        <span>مجموع نهایی:</span>
+                        <span id="finalTotalAmount">0 تومان</span>
+                    </div>
+                    <button onclick="finalizeOrder()" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 px-4 rounded-lg text-lg transition-colors">
+                        ثبت نهایی سفارش
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seller Dashboard -->
+        <div id="sellerDashboard" class="hidden fade-in">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <!-- Add Product Form -->
+                <div class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">افزودن محصول جدید</h3>
+                    <form onsubmit="addProduct(event)">
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-medium mb-2">نام محصول</label>
+                            <input type="text" id="productName" required 
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-medium mb-2">توضیحات</label>
+                            <textarea id="productDescription" rows="3" 
+                                      class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"></textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4 mb-4">
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-2">قیمت (تومان)</label>
+                                <input type="number" id="productPrice" required 
+                                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-gray-700 text-sm font-medium mb-2">موجودی</label>
+                                <input type="number" id="productStock" required 
+                                       class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            </div>
+                        </div>
+                        <button type="submit" 
+                                class="w-full bg-green-600 hover:bg-green-700 text-white py-2 px-4 rounded-lg transition-colors">
+                            افزودن محصول
+                        </button>
+                    </form>
+                </div>
+
+                <!-- User Management (Owner Only) -->
+                <div id="userManagement" class="bg-white rounded-xl shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-gray-800 mb-4">مدیریت کاربران</h3>
+                    <form onsubmit="addUser(event)">
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-medium mb-2">نام کاربری جدید</label>
+                            <input type="text" id="newUsername" required 
+                                   class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-medium mb-2">رمز عبور</label>
+                            <input type="password" id="newPassword" required
+
+amir, [9/2/2025 4:36 AM]
+class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        </div>
+                        <div class="mb-4">
+                            <label class="block text-gray-700 text-sm font-medium mb-2">سطح دسترسی</label>
+                            <select id="userRole" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                                <option value="seller">فروشنده</option>
+                                <option value="manager">مدیر فروش</option>
+                            </select>
+                        </div>
+                        <button type="submit" 
+                                class="w-full bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg transition-colors">
+                            افزودن کاربر
+                        </button>
+                    </form>
+                    
+                    <div class="mt-6">
+                        <h4 class="font-medium text-gray-800 mb-3">کاربران فعال</h4>
+                        <div id="usersList" class="space-y-2">
+                            <!-- Users will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Management -->
+            <div class="bg-white rounded-xl shadow-lg p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">مدیریت محصولات</h3>
+                <div id="sellerProductsList" class="space-y-4">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Global state
+        let currentUser = null;
+        let products = [
+            {id: 1, name: 'لوله پلی اتیلن 32 میلی متر', description: 'لوله پلی اتیلن مقاوم برای آب سرد و سرد', price: 45000, stock: 100},
+            {id: 2, name: 'اتصال زانویی 90 درجه', description: 'اتصال زانویی برنجی مقاوم', price: 25000, stock: 50},
+            {id: 3, name: 'شیر توپی 1/2 اینچ', description: 'شیر توپی برنجی با کیفیت بالا', price: 85000, stock: 30}
+        ];
+        let users = [
+            {username: 'admin', password: 'admin123', role: 'owner'},
+            {username: 'seller1', password: 'seller123', role: 'seller'},
+            {username: 'manager1', password: 'manager123', role: 'manager'}
+        ];
+        let customers = [];
+        let cart = [];
+
+        // Initialize the page
+        window.onload = function() {
+            loadMainProducts();
+        };
+
+        // Show different sections
+        function showLogin() {
+            hideAllSections();
+            document.getElementById('loginSection').classList.remove('hidden');
+        }
+
+        function showRegister() {
+            hideAllSections();
+            document.getElementById('registerSection').classList.remove('hidden');
+        }
+
+        function showSellerLogin() {
+            hideAllSections();
+            document.getElementById('sellerLoginSection').classList.remove('hidden');
+        }
+
+        function backToShop() {
+            hideAllSections();
+            document.getElementById('mainShop').classList.remove('hidden');
+        }
+
+        function hideAllSections() {
+            document.getElementById('mainShop').classList.add('hidden');
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('registerSection').classList.add('hidden');
+            document.getElementById('sellerLoginSection').classList.add('hidden');
+            document.getElementById('customerDashboard').classList.add('hidden');
+            document.getElementById('sellerDashboard').classList.add('hidden');
+        }
+
+        // Load products for main shop
+
+amir, [9/2/2025 4:36 AM]
+function loadMainProducts() {
+            const container = document.getElementById('mainProductsList');
+            container.innerHTML = products.map(product => 
+                <div class="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow">
+                    <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                            <h4 class="font-medium text-gray-800">${product.name}</h4>
+                            <p class="text-gray-600 text-sm mt-1">${product.description}</p>
+                            <div class="flex items-center justify-between mt-3">
+                                <span class="text-lg font-bold text-blue-600">${product.price.toLocaleString()} تومان</span>
+                                <span class="text-sm text-gray-500">موجودی: ${product.stock}</span>
+                            </div>
+                        </div>
+                        <button onclick="addToMainCart(${product.id})" 
+                                class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm transition-colors mr-4">
+                            افزودن به سبد
+                        </button>
+                    </div>
+                </div>
+            ).join('');
+        }
+
+        // Add to main cart
+        function addToMainCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (product && product.stock > 0) {
+                const existingItem = cart.find(item => item.id === productId);
+                if (existingItem) {
+                    existingItem.quantity++;
+                } else {
+                    cart.push({...product, quantity: 1});
+                }
+                product.stock--;
+                updateMainCart();
+                loadMainProducts();
+            }
+        }
+
+        // Update main cart display
+        function updateMainCart() {
+            const container = document.getElementById('mainCartItems');
+            const totalContainer = document.getElementById('mainCartTotal');
+            
+            if (cart.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-8">سبد خرید خالی است</p>';
+                totalContainer.classList.add('hidden');
+                return;
+            }
+
+            container.innerHTML = cart.map(item => 
+                <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                    <div>
+                        <h5 class="font-medium text-sm">${item.name}</h5>
+                        <p class="text-xs text-gray-600">تعداد: ${item.quantity}</p>
+                    </div>
+                    <div class="text-left">
+                        <p class="font-medium text-sm">${(item.price * item.quantity).toLocaleString()}</p>
+                        <button onclick="removeFromMainCart(${item.id})" class="text-red-500 text-xs hover:text-red-700">
+                            حذف
+                        </button>
+                    </div>
+                </div>
+            ).join('');
+
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('mainTotalAmount').textContent = ${total.toLocaleString()} تومان;
+            totalContainer.classList.remove('hidden');
+        }
+
+        // Remove from main cart
+        function removeFromMainCart(productId) {
+            const cartItem = cart.find(item => item.id === productId);
+            const product = products.find(p => p.id === productId);
+            
+            if (cartItem && product) {
+                product.stock += cartItem.quantity;
+                cart = cart.filter(item => item.id !== productId);
+                updateMainCart();
+                loadMainProducts();
+            }
+        }
+
+amir, [9/2/2025 4:36 AM]
+// Proceed to checkout
+        function proceedToCheckout() {
+            if (cart.length === 0) {
+                alert('سبد خرید خالی است!');
+                return;
+            }
+            showLogin();
+        }
+
+        // Handle customer login
+        function handleCustomerLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('customerUsername').value;
+            const password = document.getElementById('customerPassword').value;
+
+            // Check if customer exists
+            const customer = customers.find(c => c.username === username && c.password === password);
+            if (customer) {
+                currentUser = {username: customer.username, type: 'customer', fullName: customer.fullName};
+                showCheckout();
+            } else {
+                alert('نام کاربری یا رمز عبور اشتباه است');
+            }
+        }
+
+        // Handle registration
+        function handleRegister(event) {
+            event.preventDefault();
+            const fullName = document.getElementById('registerFullName').value;
+            const phone = document.getElementById('registerPhone').value;
+            const username = document.getElementById('registerUsername').value;
+            const password = document.getElementById('registerPassword').value;
+            const address = document.getElementById('registerAddress').value;
+
+            // Check if username already exists
+            if (customers.find(c => c.username === username)) {
+                alert('این نام کاربری قبلاً استفاده شده است');
+                return;
+            }
+
+            // Add new customer
+            const newCustomer = {
+                fullName,
+                phone,
+                username,
+                password,
+                address
+            };
+            customers.push(newCustomer);
+            
+            currentUser = {username: username, type: 'customer', fullName: fullName};
+            alert('ثبت نام با موفقیت انجام شد!');
+            showCheckout();
+        }
+
+        // Handle seller login
+        function handleSellerLogin(event) {
+            event.preventDefault();
+            const username = document.getElementById('sellerUsername').value;
+            const password = document.getElementById('sellerPassword').value;
+
+            const user = users.find(u => u.username === username && u.password === password);
+            if (user) {
+                currentUser = {username: user.username, type: 'seller', role: user.role};
+                showSellerDashboard();
+            } else {
+                alert('نام کاربری یا رمز عبور اشتباه است');
+            }
+        }
+
+        // Show checkout
+        function showCheckout() {
+            hideAllSections();
+            document.getElementById('customerDashboard').classList.remove('hidden');
+            document.getElementById('headerButtons').classList.add('hidden');
+            document.getElementById('userInfo').classList.remove('hidden');
+            document.getElementById('welcomeText').textContent = خوش آمدید، ${currentUser.fullName || currentUser.username};
+
+            // Load checkout items
+            const container = document.getElementById('checkoutItems');
+            container.innerHTML = cart.map(item => 
+                <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg">
+                    <div>
+                        <h5 class="font-medium">${item.name}</h5>
+                        <p class="text-sm text-gray-600">${item.description}</p>
+                        <p class="text-sm text-gray-600">تعداد: ${item.quantity}</p>
+                    </div>
+                    <div class="text-left">
+                        <p class="font-bold text-lg">${(item.price * item.quantity).toLocaleString()} تومان</p>
+                    </div>
+                </div>
+            ).join('');
+
+amir, [9/2/2025 4:36 AM]
+const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            document.getElementById('finalTotalAmount').textContent = ${total.toLocaleString()} تومان;
+        }
+
+        // Show seller dashboard
+        function showSellerDashboard() {
+            hideAllSections();
+            document.getElementById('sellerDashboard').classList.remove('hidden');
+            document.getElementById('headerButtons').classList.add('hidden');
+            document.getElementById('userInfo').classList.remove('hidden');
+            document.getElementById('welcomeText').textContent = خوش آمدید، ${currentUser.username};
+            
+            loadSellerProducts();
+            loadUsers();
+            
+            // Hide user management for non-owners
+            if (currentUser.role !== 'owner') {
+                document.getElementById('userManagement').classList.add('hidden');
+            }
+        }
+
+        // Finalize order
+        function finalizeOrder() {
+            alert('سفارش شما با موفقیت ثبت شد! به زودی با شما تماس خواهیم گرفت.');
+            cart = [];
+            logout();
+        }
+
+        // Load products for sellers
+        function loadSellerProducts() {
+            const container = document.getElementById('sellerProductsList');
+            container.innerHTML = products.map(product => 
+                <div class="border border-gray-200 rounded-lg p-4">
+                    <div class="flex justify-between items-start">
+                        <div class="flex-1">
+                            <h4 class="font-medium text-gray-800">${product.name}</h4>
+                            <p class="text-gray-600 text-sm mt-1">${product.description}</p>
+                            <div class="grid grid-cols-2 gap-4 mt-3">
+                                <span class="text-sm">قیمت: ${product.price.toLocaleString()} تومان</span>
+                                <span class="text-sm">موجودی: ${product.stock}</span>
+                            </div>
+                        </div>
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button onclick="editProduct(${product.id})" 
+                                    class="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-1 rounded text-sm transition-colors">
+                                ویرایش
+                            </button>
+                            <button onclick="deleteProduct(${product.id})" 
+                                    class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-sm transition-colors">
+                                حذف
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            ).join('');
+        }
+
+        // Add product
+        function addProduct(event) {
+            event.preventDefault();
+            const name = document.getElementById('productName').value;
+            const description = document.getElementById('productDescription').value;
+            const price = parseInt(document.getElementById('productPrice').value);
+            const stock = parseInt(document.getElementById('productStock').value);
+
+            const newProduct = {
+                id: products.length + 1,
+                name,
+                description,
+                price,
+                stock
+            };
+
+            products.push(newProduct);
+            loadSellerProducts();
+            loadMainProducts();
+            
+            // Reset form
+            event.target.reset();
+            alert('محصول با موفقیت اضافه شد');
+        }
+
+        // Load users
+        function loadUsers() {
+            if (currentUser.role !== 'owner') return;
+            
+            const container = document.getElementById('usersList');
+
+amir, [9/2/2025 4:36 AM]
+container.innerHTML = users.filter(u => u.role !== 'owner').map(user => 
+                <div class="flex justify-between items-center p-2 bg-gray-50 rounded">
+                    <span class="text-sm">${user.username} (${user.role === 'seller' ? 'فروشنده' : 'مدیر فروش'})</span>
+                    <button onclick="deleteUser('${user.username}')" 
+                            class="text-red-500 text-xs hover:text-red-700">
+                        حذف
+                    </button>
+                </div>
+            ).join('');
+        }
+
+        // Add user
+        function addUser(event) {
+            event.preventDefault();
+            if (currentUser.role !== 'owner') return;
+
+            const username = document.getElementById('newUsername').value;
+            const password = document.getElementById('newPassword').value;
+            const role = document.getElementById('userRole').value;
+
+            if (users.find(u => u.username === username)) {
+                alert('این نام کاربری قبلاً استفاده شده است');
+                return;
+            }
+
+            users.push({username, password, role});
+            loadUsers();
+            event.target.reset();
+            alert('کاربر جدید با موفقیت اضافه شد');
+        }
+
+        // Delete user
+        function deleteUser(username) {
+            if (currentUser.role !== 'owner') return;
+            
+            if (confirm('آیا از حذف این کاربر اطمینان دارید؟')) {
+                users = users.filter(u => u.username !== username);
+                loadUsers();
+            }
+        }
+
+        // Edit product (simplified)
+        function editProduct(productId) {
+            const product = products.find(p => p.id === productId);
+            const newPrice = prompt('قیمت جدید:', product.price);
+            const newStock = prompt('موجودی جدید:', product.stock);
+            
+            if (newPrice && newStock) {
+                product.price = parseInt(newPrice);
+                product.stock = parseInt(newStock);
+                loadSellerProducts();
+                loadMainProducts();
+                alert('محصول با موفقیت ویرایش شد');
+            }
+        }
+
+        // Delete product
+        function deleteProduct(productId) {
+            if (confirm('آیا از حذف این محصول اطمینان دارید؟')) {
+                products = products.filter(p => p.id !== productId);
+                loadSellerProducts();
+                loadMainProducts();
+            }
+        }
+
+        // Logout
+        function logout() {
+            currentUser = null;
+            cart = [];
+            document.getElementById('headerButtons').classList.remove('hidden');
+            document.getElementById('userInfo').classList.add('hidden');
+            backToShop();
+            
+            // Clear forms
+            document.getElementById('customerUsername').value = '';
+            document.getElementById('customerPassword').value = '';
+            document.getElementById('sellerUsername').value = '';
+            document.getElementById('sellerPassword').value = '';
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97891464043ad2e7',t:'MTc1Njc3NDkyMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
